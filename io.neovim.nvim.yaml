@@ -5,8 +5,8 @@ runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 
 command: nvim-wrapper
-rename-desktop-file: nvim.desktop
-rename-appdata-file: nvim.appdata.xml
+rename-desktop-file: org.neovim.nvim.desktop
+rename-appdata-file: org.neovim.nvim.appdata.xml
 rename-icon: nvim
 
 finish-args:
@@ -331,22 +331,20 @@ modules:
       - -DUSE_BUNDLED=OFF
     post-install:
       # Install/fix AppData
-      # - sed -i "s|<id>nvim</id>|<id>$FLATPAK_ID</id>|" ../runtime/nvim.appdata.xml
-      - sed -i "/<id>$FLATPAK_ID<\/id>/a \ \ <developer_name translatable=\"no\">Neovim
-        contributors<\/developer_name>" ../runtime/nvim.appdata.xml
-      - sed -i "/<developer_name/a \ \ <url type=\"vcs-browser\">https://github.com/neovim/neovim</url>"
-        ../runtime/nvim.appdata.xml
-      - install -Dm644 ../runtime/nvim.appdata.xml -t /app/share/metainfo
+      - sed -i "s|<id>org.neovim.nvim</id>|<id>$FLATPAK_ID</id>|" ../runtime/org.neovim.nvim.appdata.xml
+      - sed -i "/<url type=\"homepage\">/a \ \ <url type=\"vcs-browser\">https://github.com/neovim/neovim</url>"
+        ../runtime/org.neovim.nvim.appdata.xml
+      - install -Dm644 ../runtime/org.neovim.nvim.appdata.xml -t /app/share/metainfo
       # Install icon
       - install -Dm644 ../neovim-mark.svg /app/share/icons/hicolor/scalable/apps/nvim.svg
       # Set desktop
-      - desktop-file-edit --set-key=Exec --set-value="nvim-wrapper %F" /app/share/applications/nvim.desktop
+      - desktop-file-edit --set-key=Exec --set-value="nvim-wrapper %F" /app/share/applications/org.neovim.nvim.desktop
       # Create directory for tool
       - install -d "${FLATPAK_DEST}/tools"
     sources:
       - type: archive
-        url: https://github.com/neovim/neovim/archive/v0.12.7.tar.gz
-        sha256: 9cf5b3019131c9394ac4dcf3599ff332872ad351c75e1eef3c6868dc521370e5
+        url: https://github.com/neovim/neovim/archive/v0.13.0.tar.gz
+        sha256: 1f2ca24d1286b611400d6db83edf46d98d67c0a52fa67d17929d5af3436e55e3
         x-checker-data:
           is-main-source: true
           type: anitya
