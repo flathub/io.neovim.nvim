@@ -244,7 +244,7 @@ modules:
     buildsystem: simple
     build-commands:
       - mkdir -p /app/lib/nvim/parser
-      - cc -shared -fPIC src/parser.c -I src -o /app/lib/nvim/parser/bash.so
+      - cc -shared -fPIC src/parser.c src/scanner.c -I src -o /app/lib/nvim/parser/bash.so
     sources:
       - type: archive
         url: https://github.com/tree-sitter/tree-sitter-bash/archive/v0.25.0.tar.gz
